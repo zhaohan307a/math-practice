@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>数学小乐园 - 二年级下册</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #a8edea, #fed6e3);
+  min-height: 100vh;
+  padding: 16px;
+}
+.wrap { max-width: 640px; margin: 0 auto; }
+
+/* 顶部标题 */
+.top-bar {
+  background: linear-gradient(135deg, #FF6B9D, #FF9A3C);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  color: white;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 15px rgba(255,107,157,0.4);
+}
+.top-bar h1 { font-size: 26px; letter-spacing: 2px; }
+.top-bar p  { font-size: 14px; opacity: 0.9; margin-top: 4px; }
+
+/* 卡片 */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* 单元按钮 */
+.unit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.unit-btn {
+  padding: 18px 12px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  color: white;
+  text-align: center;
+  line-height: 1.4;
+}
+.unit-btn:active { transform: scale(0.96); }
+.unit-btn:nth-child(1) { background: linear-gradient(135deg,#FF6B9D,#FF8E53); }
+.unit-btn:nth-child(2) { background: linear-gradient(135deg,#4FACFE,#00F2FE); }
+.unit-btn:nth-child(3) { background: linear-gradient(135deg,#43E97B,#38F9D7); }
+.unit-btn:nth-child(4) { background: linear-gradient(135deg,#FA709A,#FEE140); }
+.unit-btn:nth-child(5) { background: linear-gradient(135deg,#A18CD1,#FBC2EB); }
+.unit-btn:nth-child(6) { background: linear-gradient(135deg,#FFC3A0,#FFAFBD); }
+.unit-btn:nth-child(7) { background: linear-gradient(135deg,#667EEA,#764BA2); }
+.unit-btn:nth-child(8) { background: linear-gradient(135deg,#F7971E,#FFD200); }
+
+/* 进度条 */
+.prog-wrap { height: 8px; background: #f0f0f0; border-radius: 4px; overflow: hidden; }
+.prog-bar   { height: 100%; background: linear-gradient(90deg,#FF6B9D,#FF9A3C); border-radius: 4px; transition: width 0.4s; }
+.prog-info  { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; color: #666; }
+
+/* 题目 */
+.q-text { font-size: 18px; line-height: 1.7; color: #333; margin-bottom: 16px; font-weight: 600; }
+
+/* 选项按钮 */
+.opt-btn {
+  display: flex; align-items: center;
+  width: 100%; padding: 14px 16px; margin-bottom: 10px;
+  background: #f8f9ff; border: 2px solid #e8ecff;
+  border-radius: 12px; cursor: pointer;
+  font-size: 16px; color: #333; text-align: left;
+  transition: all 0.15s;
+}
+.opt-btn .label {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #e8ecff; color: #667eea; font-weight: bold;
+  margin-right: 12px; flex-shrink: 0; font-size: 14px;
+}
+.opt-btn:active { transform: scale(0.98); }
+.opt-btn.selected { background: #eef0ff; border-color: #667eea; }
+.opt-btn.selected .label { background: #667eea; color: white; }
+
+/* 下一题/上一题 按钮 */
+.nav-row { display: flex; gap: 10px; margin-top: 6px; }
+.nav-btn {
+  flex: 1; padding: 13px; border: none; border-radius: 12px;
+  font-size: 16px; cursor: pointer; font-weight: bold;
+}
+.btn-prev { background: #f0f0f0; color: #666; }
+.btn-next { background: linear-gradient(135deg,#667eea,#764ba2); color: white; }
+.btn-submit {
+  width: 100%; padding: 16px; border: none; border-radius: 14px;
+  background: linear-gradient(135deg,#FF6B9D,#FF9A3C);
+  color: white; font-size: 18px; font-weight: bold; cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255,107,157,0.4);
+}
+.btn-back {
+  padding: 10px 20px; border: 2px solid #667eea; background: white;
+  border-radius: 10px; color: #667eea; font-size: 14px; cursor: pointer;
+  margin-bottom: 14px;
+}
+
+/* 结果页 */
+.result-banner {
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  border-radius: 20px; color: white; padding: 30px 20px;
+  text-align: center; margin-bottom: 14px;
+}
+.result-banner .emoji  { font-size: 64px; }
+.result-banner .score  { font-size: 52px; font-weight: bold; margin: 8px 0; }
+.result-banner .slogan { font-size: 18px; opacity: 0.9; }
+
+.wrong-item {
+  border-left: 4px solid #FF6B9D; padding: 12px 14px;
+  margin-bottom: 12px; background: #fff8fa; border-radius: 10px;
+}
+.wrong-item .wrong-q  { font-size: 15px; color: #333; margin-bottom: 6px; font-weight: 600; }
+.wrong-item .answers  { font-size: 14px; margin-bottom: 6px; }
+.wrong-item .ans-u    { color: #e53935; }
+.wrong-item .ans-c    { color: #2e7d32; }
+.wrong-item .exp      { background: #fff8e1; border-radius: 8px; padding: 8px 10px; font-size: 14px; color: #bf6f00; margin-top: 6px; }
+
+.all-correct { text-align: center; padding: 24px; font-size: 18px; color: #2e7d32; }
+
+.retry-row { display: flex; gap: 10px; margin-top: 8px; }
+.btn-retry {
+  flex: 1; padding: 14px; border: none; border-radius: 12px;
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  color: white; font-size: 16px; font-weight: bold; cursor: pointer;
+}
+.btn-home {
+  flex: 1; padding: 14px; border: none; border-radius: 12px;
+  background: linear-gradient(135deg,#43E97B,#38F9D7);
+  color: white; font-size: 16px; font-weight: bold; cursor: pointer;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 顶部 -->
+  <div class="top-bar">
+    <h1>🌟 数学小乐园 🌟</h1>
+    <p>二年级下册 · 北师版同步练习</p>
+  </div>
+
+  <!-- 选单元页 -->
+  <div id="pg-select">
+    <div class="card">
+      <h2 style="text-align:center;color:#667eea;margin-bottom:16px;">请选择练习单元</h2>
+      <div class="unit-grid">
+        <button class="unit-btn" onclick="startUnit('除法')">➗ 除法</button>
+        <button class="unit-btn" onclick="startUnit('方向')">🧭 方向与位置</button>
+        <button class="unit-btn" onclick="startUnit('大数')">🔢 生活中的大数</button>
+        <button class="unit-btn" onclick="startUnit('测量')">📏 测量</button>
+        <button class="unit-btn" onclick="startUnit('加减')">➕ 加与减</button>
+        <button class="unit-btn" onclick="startUnit('图形')">📐 认识图形</button>
+        <button class="unit-btn" onclick="startUnit('时间')">⏰ 时、分、秒</button>
+        <button class="unit-btn" onclick="startUnit('调查')">📊 调查与记录</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 做题页 -->
+  <div id="pg-quiz" class="hidden">
+    <button class="btn-back" onclick="goHome()">← 返回选单元</button>
+    <div class="card">
+      <div class="prog-info">
+        <span id="prog-text">第 1 / 10 题</span>
+        <span id="unit-label" style="color:#667eea;font-weight:bold;"></span>
+      </div>
+      <div class="prog-wrap"><div id="prog-bar" class="prog-bar" style="width:10%;"></div></div>
+    </div>
+    <div class="card" id="q-card">
+      <!-- 题目内容由JS填入 -->
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn btn-prev" id="btn-prev" onclick="goPrev()">◀ 上一题</button>
+      <button class="nav-btn btn-next" id="btn-next" onclick="goNext()">下一题 ▶</button>
+    </div>
+    <div style="margin-top:14px;">
+      <button class="btn-submit" onclick="submitQuiz()">🎯 交卷查看成绩</button>
+    </div>
+  </div>
+
+  <!-- 结果页 -->
+  <div id="pg-result" class="hidden">
+    <div class="result-banner">
+      <div class="emoji" id="r-emoji">🎉</div>
+      <div class="score" id="r-score">0分</div>
+      <div class="slogan" id="r-slogan"></div>
+    </div>
+    <div class="card" id="r-wrong"></div>
+    <div class="retry-row">
+      <button class="btn-retry" onclick="retryUnit()">🔄 再做一次</button>
+      <button class="btn-home"  onclick="goHome()">🏠 返回选单元</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ======= 题库 =======
+var DB = {
+  "除法": [
+    {q:"有12个苹果，平均分给4个小朋友，每个小朋友分到几个？", opts:["2个","3个","4个","6个"], a:1, exp:"12÷4=3，每人3个苹果。"},
+    {q:"小红有15颗糖，每5颗装一袋，可以装几袋？", opts:["2袋","3袋","4袋","5袋"], a:1, exp:"15÷5=3，装3袋。"},
+    {q:"判断：12÷3=4，表示把12平均分成3份，每份是4。", opts:["正确","错误"], a:0, exp:"正确，这就是除法的含义。"},
+    {q:"去春游，每条船坐5人，35人要几条船？", opts:["6条","7条","8条","9条"], a:1, exp:"35÷5=7，要7条船。"},
+    {q:"把20个桃子平均分给5只小猴，每只分4个，算式是？", opts:["20÷5=4","20÷4=5","20-5=15","20+5=25"], a:0, exp:"20÷5=4，表示平均分成5份。"},
+    {q:"下面哪个算式中，被除数是8？", opts:["2×4=8","8÷2=4","3+5=8","10-2=8"], a:1, exp:"8÷2=4中，8是被除数。"},
+    {q:"18支铅笔平均分给3人，每人几支？", opts:["5支","6支","7支","8支"], a:1, exp:"18÷3=6支。"},
+    {q:"判断：商×除数=被除数。", opts:["正确","错误"], a:0, exp:"正确，这是除法的规律。"},
+    {q:"24颗草莓，每人分6颗，可以分给几人？", opts:["3人","4人","5人","6人"], a:1, exp:"24÷6=4人。"},
+    {q:"绳子16米，剪成每段4米，要剪几次？", opts:["3次","4次","5次","6次"], a:0, exp:"16÷4=4段，剪4段只需剪3次。"}
+  ],
+  "方向": [
+    {q:"早上太阳从哪个方向升起？", opts:["西","南","东","北"], a:2, exp:"太阳从东方升起。"},
+    {q:"地图的方向规定是？", opts:["上北下南左东右西","上北下南左西右东","上南下北左东右西","都可以"], a:1, exp:"地图标准：上北下南左西右东。"},
+    {q:"晚上可以用什么找北方？", opts:["月亮","北极星","太阳","云朵"], a:1, exp:"北极星在正北方，可用来辨别方向。"},
+    {q:"面向北站立，向左转后，面向哪方？", opts:["东","南","西","北"], a:2, exp:"面北向左转，朝西。"},
+    {q:"可以用什么辨认方向？", opts:["尺子","指南针","橡皮","铅笔"], a:1, exp:"指南针可以辨认方向。"},
+    {q:"图书馆在学校东面，医院在学校西面，图书馆在医院的哪面？", opts:["东","南","西","北"], a:0, exp:"图书馆在东，医院在西，图书馆在医院东面。"},
+    {q:"判断：小红家在学校北面，学校在小红家的南面。", opts:["正确","错误"], a:0, exp:"正确，方向是相对的，北的对面是南。"},
+    {q:"电影院在少年宫的东面，少年宫就在电影院的西面。", opts:["正确","错误"], a:0, exp:"正确，东西相对。"},
+    {q:"下列说法正确的是？", opts:["太阳从西升起","地图左边一定是西","指南针可以找方向","面朝北左边是东"], a:2, exp:"指南针可以找方向，这个说法正确。"},
+    {q:"面向南站立，向右转后，面向哪方？", opts:["东","南","西","北"], a:2, exp:"面南向右转，朝西。"}
+  ],
+  "大数": [
+    {q:"下面哪个数最大？", opts:["999","1001","998","1010"], a:3, exp:"四位数大于三位数，1010最大。"},
+    {q:"1000里面有（ ）个百。", opts:["5个","10个","100个","1000个"], a:1, exp:"1000÷100=10，有10个百。"},
+    {q:"536是由几个百、几个十、几个一组成的？", opts:["5、3、6","5、6、3","6、3、5","3、5、6"], a:0, exp:"5个百、3个十、6个一=536。"},
+    {q:"820中的2在十位，表示什么？", opts:["2个一","2个十","2个百","20个十"], a:1, exp:"2在十位，表示2个十。"},
+    {q:"最大的三位数是？", opts:["999","998","1000","9999"], a:0, exp:"最大三位数是999，再加1就是1000了。"},
+    {q:"比500多200的数是？", opts:["300","500","700","800"], a:2, exp:"500+200=700。"},
+    {q:"用3、0、8组成最大的三位数是？", opts:["308","380","803","830"], a:3, exp:"最大数字放百位，次大放十位：830。"},
+    {q:"999添上1是？", opts:["100","1000","10000","9990"], a:1, exp:"999+1=1000。"},
+    {q:"下列各数中，最小的是？", opts:["1000","999","1001","900"], a:3, exp:"900最小，三位数小于四位数。"},
+    {q:"一个一个数，799后面是？", opts:["700","800","810","790"], a:1, exp:"799+1=800。"}
+  ],
+  "测量": [
+    {q:"量课桌的长度，应该用什么单位？", opts:["厘米","分米","米","千米"], a:0, exp:"课桌的长约60厘米，用厘米。"},
+    {q:"1米等于多少厘米？", opts:["10厘米","100厘米","1000厘米","1厘米"], a:1, exp:"1米=100厘米。"},
+    {q:"5米等于多少厘米？", opts:["50厘米","500厘米","5000厘米","5厘米"], a:1, exp:"5×100=500厘米。"},
+    {q:"小明的身高可能是多少？", opts:["140米","140厘米","14厘米","1400厘米"], a:1, exp:"小学生身高约140厘米。"},
+    {q:"判断：200厘米和2米一样长。", opts:["正确","错误"], a:0, exp:"200厘米=2米，一样长。"},
+    {q:"3米绳子剪去100厘米，还剩多少厘米？", opts:["100厘米","200厘米","290厘米","300厘米"], a:1, exp:"3米=300厘米，300-100=200厘米。"},
+    {q:"操场一圈200米，跑几圈是1千米？", opts:["3圈","4圈","5圈","6圈"], a:2, exp:"1千米=1000米，1000÷200=5圈。"},
+    {q:"厘米用什么字母表示？", opts:["m","dm","cm","km"], a:2, exp:"厘米=cm，米=m，千米=km。"},
+    {q:"测量从北京到上海的距离，用什么单位？", opts:["厘米","分米","米","千米"], a:3, exp:"长距离用千米。"},
+    {q:"判断：3米一定比350厘米长。", opts:["正确","错误"], a:1, exp:"错误，3米=300厘米，比350厘米短。"}
+  ],
+  "加减": [
+    {q:"笔算加减法，从哪一位算起？", opts:["个位","十位","百位","千位"], a:0, exp:"从个位算起。"},
+    {q:"356+289，个位6+9等于？", opts:["13","14","15","16"], a:2, exp:"6+9=15，写5，向十位进1。"},
+    {q:"比328多175的数是？", opts:["403","493","503","513"], a:2, exp:"328+175=503。"},
+    {q:"456张画，比它多123张是多少？", opts:["333张","473张","579张","589张"], a:2, exp:"456+123=579张。"},
+    {q:"判断：三位数加三位数，和一定是三位数。", opts:["正确","错误"], a:1, exp:"错误，如500+600=1100是四位数。"},
+    {q:"上午卖235个苹果，下午卖368个，一天共卖？", opts:["503个","593个","603个","613个"], a:2, exp:"235+368=603个。"},
+    {q:"被减数700，减数268，差是？", opts:["432","442","532","542"], a:0, exp:"700-268=432。"},
+    {q:"704减356，个位4减6不够减怎么办？", opts:["不减了","从十位退1","从百位退1","不退位直接用6减4"], a:1, exp:"向十位退1，凑成14-6=8。"},
+    {q:"原有536支笔，卖了289支，还剩？", opts:["237支","247支","253支","343支"], a:1, exp:"536-289=247支。"},
+    {q:"哪个算式结果最接近500？", opts:["298+203","356+156","423+89","201+301"], a:0, exp:"298+203=501，与500只差1。"}
+  ],
+  "图形": [
+    {q:"正方形有几条边？", opts:["3条","4条","5条","6条"], a:1, exp:"正方形有4条边，且4条边相等。"},
+    {q:"长方形和正方形各有几个直角？", opts:["2个","3个","4个","5个"], a:2, exp:"都有4个直角。"},
+    {q:"数学书封面是什么形状？", opts:["正方形","长方形","三角形","圆形"], a:1, exp:"数学书封面是长方形。"},
+    {q:"判断：正方形是特殊的长方形。", opts:["正确","错误"], a:0, exp:"正确，正方形是4条边相等的长方形。"},
+    {q:"两个完全一样的正方形拼在一起，可以拼成？", opts:["正方形","长方形","三角形","圆形"], a:1, exp:"拼成长方形，且两组对边相等。"},
+    {q:"四边形一定有几个角？", opts:["3个","4个","5个","不确定"], a:1, exp:"四边形一定有4条边、4个角。"},
+    {q:"摆一个正方形至少需要几根一样长的小棒？", opts:["1根","2根","3根","4根"], a:3, exp:"正方形4条边都相等，需要4根。"},
+    {q:"判断：平行四边形是一种特殊的四边形。", opts:["正确","错误"], a:0, exp:"正确，平行四边形也有4条边和4个角。"},
+    {q:"长方形的对边有什么特点？", opts:["对边相等","对边不等","所有边相等","无法确定"], a:0, exp:"长方形对边相等且平行。"},
+    {q:"下面哪个图形有3个角？", opts:["正方形","长方形","三角形","圆形"], a:2, exp:"三角形有3条边、3个角。"}
+  ],
+  "时间": [
+    {q:"分针走一圈是多少分钟？", opts:["1分钟","5分钟","30分钟","60分钟"], a:3, exp:"分针走一圈是60分钟，也就是1小时。"},
+    {q:"1小时等于多少分钟？", opts:["30分钟","60分钟","90分钟","120分钟"], a:1, exp:"1小时=60分钟。"},
+    {q:"8:15时，分针指向数字几？", opts:["12","3","6","9"], a:1, exp:"15分÷5=3，分针指向3。"},
+    {q:"刷牙用3（ ），吃饭用20（ ）。", opts:["时、分","分、时","秒、分","分、分"], a:3, exp:"刷牙约3分钟，吃饭约20分钟。"},
+    {q:"时针走一格是几小时？", opts:["1小时","2小时","半小时","5小时"], a:0, exp:"时针走一格（从数字到数字）是1小时。"},
+    {q:"7:30再过30分钟是几时？", opts:["7:00","8:00","8:30","7:60"], a:1, exp:"7:30+30分钟=8:00整。"},
+    {q:"秒针走一圈是多少秒？", opts:["6秒","10秒","30秒","60秒"], a:3, exp:"秒针走一圈是60秒，也就是1分钟。"},
+    {q:"跑100米用了18（ ）。", opts:["时","分","秒","刻"], a:2, exp:"短跑用秒计时，18秒比较合理。"},
+    {q:"判断：1分=60秒。", opts:["正确","错误"], a:0, exp:"正确，1分=60秒。"},
+    {q:"从3:00到3:15，经过了多长时间？", opts:["5分钟","10分钟","15分钟","20分钟"], a:2, exp:"3:15-3:00=15分钟。"}
+  ],
+  "调查": [
+    {q:"调查全班同学最喜欢的运动，用什么方法最方便？", opts:["举手投票","一个一个问","查资料","打电话"], a:0, exp:"举手投票快捷，大家都可见。"},
+    {q:"正字统计法中，一个正字代表几个？", opts:["3个","4个","5个","6个"], a:2, exp:"正字有5笔，代表5个数据。"},
+    {q:"动画片投票：汪汪队12票，熊出没18票，喜羊羊10票。最受欢迎的是？", opts:["汪汪队","熊出没","喜羊羊","一样多"], a:1, exp:"18票最多，熊出没最受欢迎。"},
+    {q:"水果调查：苹果15人、香蕉8人、橘子12人、葡萄10人。喜欢哪个水果人数最少？", opts:["苹果","香蕉","橘子","葡萄"], a:1, exp:"8人最少，香蕉最少人喜欢。"},
+    {q:"判断：象形统计图只能用图形，不能用数字标注。", opts:["正确","错误"], a:1, exp:"错误，通常会在图形旁标注数字。"},
+    {q:"整理数据的第一步是什么？", opts:["画图","数一数","分类整理","写报告"], a:2, exp:"先分类整理，再数一数。"},
+    {q:"统计结果可以用什么图来表示？", opts:["只能条形图","只能饼图","象形图、条形图等都可以","只能写数字"], a:2, exp:"可以用多种图表来表示统计结果。"},
+    {q:"调查全班同学身高，用什么方式记录最好？", opts:["画正字","举手","记录每人的具体数字","画图形"], a:2, exp:"每个人身高不同，要记具体数字。"},
+    {q:"同学们喜欢的颜色调查中，蓝色20人，红色15人，黄色10人。蓝色比红色多几人？", opts:["5人","10人","15人","20人"], a:0, exp:"20-15=5人。"},
+    {q:"判断：用正字法记录数据，一个正字表示5个。", opts:["正确","错误"], a:0, exp:"正确，一个正字=5个。"}
+  ]
+};
+
+// ====== 状态 ======
+var curUnit = "";
+var curQs   = [];
+var answers = [];
+var curIdx  = 0;
+
+function startUnit(unit) {
+  curUnit = unit;
+  curQs   = DB[unit];
+  answers = new Array(curQs.length).fill(null);
+  curIdx  = 0;
+
+  document.getElementById("pg-select").classList.add("hidden");
+  document.getElementById("pg-quiz").classList.remove("hidden");
+  document.getElementById("pg-result").classList.add("hidden");
+
+  document.getElementById("unit-label").textContent = unit;
+  renderQ(0);
+}
+
+function renderQ(idx) {
+  var total = curQs.length;
+  var q = curQs[idx];
+
+  // 进度
+  document.getElementById("prog-text").textContent = "第 " + (idx+1) + " / " + total + " 题";
+  document.getElementById("prog-bar").style.width = ((idx+1)/total*100) + "%";
+
+  // 题目 + 选项
+  var labels = ["A","B","C","D","E"];
+  var html = '<p class="q-text">' + (idx+1) + ". " + q.q + "</p>";
+  for (var i = 0; i < q.opts.length; i++) {
+    var sel = (answers[idx] === i) ? " selected" : "";
+    html += '<button class="opt-btn' + sel + '" onclick="pickOpt(' + i + ')">';
+    html += '<span class="label">' + labels[i] + "</span>";
+    html += q.opts[i];
+    html += "</button>";
+  }
+
+  document.getElementById("q-card").innerHTML = html;
+
+  // 上/下一题按钮
+  document.getElementById("btn-prev").disabled = (idx === 0);
+  document.getElementById("btn-prev").style.opacity = (idx === 0) ? "0.4" : "1";
+
+  var isLast = (idx === total - 1);
+  var nextBtn = document.getElementById("btn-next");
+  nextBtn.textContent = isLast ? "最后一题 ✓" : "下一题 ▶";
+  nextBtn.disabled = isLast;
+  nextBtn.style.opacity = isLast ? "0.4" : "1";
+
+  curIdx = idx;
+}
+
+function pickOpt(optIdx) {
+  answers[curIdx] = optIdx;
+  renderQ(curIdx);
+}
+
+function goPrev() {
+  if (curIdx > 0) renderQ(curIdx - 1);
+}
+
+function goNext() {
+  if (curIdx < curQs.length - 1) renderQ(curIdx + 1);
+}
+
+function submitQuiz() {
+  // 不使用confirm弹窗（iPad WebView可能禁用），直接交卷
+  var unanswered = 0;
+  for (var i = 0; i < answers.length; i++) {
+    if (answers[i] === null) unanswered++;
+  }
+
+  // 计算得分
+  var correct = 0;
+  for (var i = 0; i < curQs.length; i++) {
+    if (answers[i] === curQs[i].a) correct++;
+  }
+  var pct = Math.round(correct / curQs.length * 100);
+
+  // 鼓励语
+  var emoji, msg;
+  if (pct >= 100) { emoji = "🏆"; msg = "满分！你真的太厉害了！"; }
+  else if (pct >= 90) { emoji = "🎉"; msg = "非常棒！继续努力就是满分！"; }
+  else if (pct >= 80) { emoji = "😊"; msg = "很优秀！离满分不远啦！"; }
+  else if (pct >= 70) { emoji = "👍"; msg = "不错哦！再接再厉！"; }
+  else if (pct >= 60) { emoji = "💪"; msg = "加油！可以做得更好！"; }
+  else               { emoji = "📚"; msg = "别灰心，多练习就好！"; }
+
+  document.getElementById("r-emoji").textContent = emoji;
+  document.getElementById("r-score").textContent = correct + " / " + curQs.length + " 分";
+  document.getElementById("r-slogan").textContent = msg;
+
+  // 错题解析
+  var wrongHtml = "";
+  for (var i = 0; i < curQs.length; i++) {
+    var q = curQs[i];
+    if (answers[i] !== q.a) {
+      var userAns = (answers[i] !== null) ? q.opts[answers[i]] : "未作答";
+      wrongHtml += '<div class="wrong-item">';
+      wrongHtml += '<div class="wrong-q">第' + (i+1) + '题：' + q.q + '</div>';
+      wrongHtml += '<div class="answers">';
+      wrongHtml += '<span class="ans-u">✗ 你的答案：' + userAns + '</span> &nbsp;|&nbsp; ';
+      wrongHtml += '<span class="ans-c">✓ 正确答案：' + q.opts[q.a] + '</span>';
+      wrongHtml += '</div>';
+      wrongHtml += '<div class="exp"><strong>解析：</strong>' + q.exp + '</div>';
+      wrongHtml += '</div>';
+    }
+  }
+  if (wrongHtml === "") {
+    wrongHtml = '<div class="all-correct">⭐ 全部答对了！超级厉害！</div>';
+  } else {
+    wrongHtml = '<h3 style="color:#FF6B9D;margin-bottom:12px;">📋 错题解析</h3>' + wrongHtml;
+  }
+  document.getElementById("r-wrong").innerHTML = wrongHtml;
+
+  document.getElementById("pg-quiz").classList.add("hidden");
+  document.getElementById("pg-result").classList.remove("hidden");
+}
+
+function retryUnit() {
+  startUnit(curUnit);
+}
+
+function goHome() {
+  document.getElementById("pg-select").classList.remove("hidden");
+  document.getElementById("pg-quiz").classList.add("hidden");
+  document.getElementById("pg-result").classList.add("hidden");
+}
+</script>
+</body>
+</html>
